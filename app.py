@@ -602,7 +602,20 @@ def settings_button():
         settings_dialog(in_game=True)
 
 
+def rotate_hint():
+    """Phones held upright get a full-screen 'turn your phone' card (shown only by CSS, see ui_hifi.py)."""
+    if st.session_state.get("portrait_ok"):
+        return
+    html("<div class='rot-hint'><div class='rot-phone'></div><b>Ikot mo ang phone!</b>"
+         "<p>Turn your phone sideways (landscape) to play.<br>"
+         "Tip: turn off rotation lock if the screen doesn't turn.</p></div>")
+    if st.button("Play upright anyway", key="rotate_skip"):
+        st.session_state.portrait_ok = True
+        st.rerun()
+
+
 def main():
+    rotate_hint()
     g = st.session_state.get("game")
     if g:   # tell the scenario system which game, day and visit counts we are on
         set_scene_context(g.seed, g.day, g.visits)

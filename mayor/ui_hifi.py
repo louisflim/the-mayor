@@ -233,6 +233,90 @@ border:1.5px solid rgba(255,246,220,.55) !important;box-shadow:none !important;m
 .st-key-settings_btn{position:fixed;top:.8rem;left:.8rem;z-index:1000001;width:auto !important}
 .st-key-settings_btn button[data-testid^='stBaseButton']{width:50px;min-height:50px;padding:0 !important;background:var(--cream) !important;
 color:var(--ink) !important;font-size:1.5rem !important;border-radius:16px !important}
+
+/* phones held upright: full-screen "turn your phone" card. Hidden everywhere else. */
+.rot-hint,.st-key-rotate_skip{display:none !important}
+@media (orientation:portrait) and (max-width:600px) and (pointer:coarse){
+  .rot-hint{display:flex !important;position:fixed;inset:0;z-index:1000002;flex-direction:column;align-items:center;justify-content:center;
+    gap:.8rem;padding:2rem;text-align:center;background:#1b2a6b;color:#fff6dc}
+  .rot-hint b{font-family:'Lilita One','Arial Black',Impact,sans-serif;font-weight:400;font-size:2rem;color:var(--gold);line-height:1.1}
+  .rot-hint p{font-weight:700;font-size:1rem;line-height:1.4;margin:0}
+  .rot-phone{width:58px;height:96px;border:5px solid var(--gold);border-radius:12px;animation:rot 2.2s ease-in-out infinite}
+  @keyframes rot{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+  .st-key-rotate_skip{display:block !important;position:fixed;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1000003;width:auto !important}
+  .st-key-rotate_skip button[data-testid^='stBaseButton']{background:transparent !important;color:#fff6dc !important;
+    border:1.5px solid rgba(255,246,220,.6) !important;box-shadow:none !important}
+  .st-key-rotate_skip button p{color:#fff6dc !important}
+}
+@media (prefers-reduced-motion:reduce){.rot-phone{animation:none;transform:rotate(-90deg)}}
+
+/* phones held sideways: short screen, so shrink everything to fit */
+@media (orientation:landscape) and (max-height:520px){
+  .block-container{padding:.4rem .8rem .6rem 3.4rem !important}
+  .st-key-settings_btn{top:.4rem;left:.4rem}
+  .st-key-settings_btn button[data-testid^='stBaseButton']{width:38px;min-height:38px;font-size:1.1rem !important;border-radius:12px !important}
+  :root{--sh:2px 3px 0 #3b2417}
+  .box{border-width:3px;border-radius:14px;padding:.45rem .6rem}
+
+  /* top bar on one row */
+  .hf-top{grid-template-columns:auto auto 1fr;gap:.45rem;align-items:center;margin-bottom:.4rem}
+  .hf-araw{justify-self:center}
+  .hf-mayor{gap:.4rem;padding:.2rem .8rem .2rem .2rem;border-width:3px}
+  .hf-mayor .av{width:32px;height:32px;border-width:3px}
+  .hf-mayor b{font-size:.95rem}
+  .hf-mayor span,.hf-araw small{display:none}
+  .hf-araw{padding:.15rem .7rem .2rem;border-width:3px;border-radius:12px}
+  .hf-araw b{font-size:.95rem}
+  .hf-dots{gap:3px;margin:.1rem 0 0}
+  .hf-dots i{width:6px;height:6px}
+  .hf-stats{flex-wrap:nowrap;gap:.3rem}
+  .hf-stat{width:auto;flex:1;min-width:0;gap:.3rem;padding:.15rem .5rem .15rem .15rem;border-width:3px}
+  .hf-stat .ic{width:24px;height:24px;font-size:.75rem;border-width:2px}
+  .hf-stat .row{font-size:.6rem}
+  .hf-stat .row em{font-size:.6rem}
+  .bar{height:6px}
+
+  .hf-banner{padding:.2rem .6rem;margin-bottom:.4rem;border-width:3px;font-size:.8rem}
+  .hf-banner b{font-size:1rem}
+
+  /* visitor list */
+  .hf-row{gap:.4rem;padding:.2rem 0}
+  .hf-av{width:30px;height:30px;border-width:3px}
+  .hf-row .nm b{font-size:.85rem}
+  .hf-row .nm div,.hf-foot{display:none}
+  .hf-note{padding:.7rem .6rem .5rem}
+  .hf-note h4{font-size:1rem}
+  .hf-note p{font-size:.75rem}
+
+  /* stage and conversation */
+  .hf-stage{height:clamp(110px,34vh,180px);border-width:4px;border-radius:22px}
+  .hf-stage .face{width:90px;height:90px;font-size:54px}
+  .hf-plate{margin:-1.1rem 0 .35rem}
+  .hf-plate div{padding:.1rem .9rem .2rem;border-width:3px;border-radius:12px}
+  .hf-plate b{font-size:1.05rem}
+  .hf-plate span{font-size:.65rem}
+  .hf-say{padding:.5rem .8rem;min-height:0;border-width:3px;border-radius:16px}
+  .hf-convo{max-height:38vh}
+  button[data-testid^='stBaseButton']{min-height:36px}
+  [class*="st-key-act_"] button[data-testid^='stBaseButton'],.st-key-send button[data-testid^='stBaseButton']{
+    padding:0 .15rem !important;font-size:.62rem !important;letter-spacing:0 !important}
+  [class*="st-key-act_"] button p,.st-key-send button p{font-size:.62rem !important;white-space:normal !important;
+    overflow:visible !important;text-overflow:clip !important;line-height:1.05}
+
+  /* main menu */
+  .mm-bar{display:none}
+  .st-key-menu_card{margin-top:.3rem;padding:.8rem 1rem .8rem !important;border-radius:20px;gap:.35rem !important}
+  .mm-eyebrow{font-size:.7rem}
+  .mm-the{font-size:1.5rem}
+  .mm-mayor{font-size:3rem;margin:0 0 .3rem}
+  .mm-tag{font-size:.85rem;padding-bottom:.4rem;margin-bottom:.2rem}
+  .st-key-menu_continue button[data-testid^='stBaseButton'],.st-key-menu_new button[data-testid^='stBaseButton']{min-height:40px;font-size:1.1rem !important}
+  [data-testid="stColumn"]:has(.st-key-menu_card){flex:0 0 44% !important;width:44% !important;min-width:44% !important}
+  [data-testid="stHorizontalBlock"]:has(.st-key-menu_card)>[data-testid="stColumn"]:nth-child(2){display:none}
+  [class*="st-key-menu_sm_"] button[data-testid^='stBaseButton']{min-height:34px;font-size:.72rem !important;letter-spacing:0}
+  .mm-pill{font-size:1rem;padding:.3rem .9rem;border-width:3px;white-space:nowrap}
+  .mm-cast img{width:40px;height:40px;border-width:3px}
+}
 </style>"""
 
 
