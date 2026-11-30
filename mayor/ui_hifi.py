@@ -9,30 +9,13 @@ Plugs into ui.py (see the 6-line hook at the bottom of this file's docstring):
     scene, nameplate, dialogue, paper_mini, last_deal = _hf.scene, _hf.nameplate, _hf.dialogue, _hf.paper_mini, _hf.last_deal
 
 Same function signatures as ui.py, so the app code does not change, except for widget keys (see KEYS).
-Optional art: assets/office_bg.png (full background) and assets/chars/<card_id>.png (character art).
+Optional art: assets/bg/map2.png (game background, falls back to assets/office_bg.png), assets/bg/menu1.png (main menu) and assets/chars/<card_id>.png (character art).
 """
 import base64
 from pathlib import Path
 
 from . import config as C
 from .ui import esc, fmt_dialogue, colors, initials, bar, peso_short, suspicion_color, PORTRAIT_COLORS
-
-_FONT_PATH = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "proximanova-black.otf"
-_FONT_DATA = base64.b64encode(_FONT_PATH.read_bytes()).decode() if _FONT_PATH.is_file() else None
-_REGULAR_FONT_PATH = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "proximanova-regular.otf"
-_REGULAR_FONT_DATA = base64.b64encode(_REGULAR_FONT_PATH.read_bytes()).decode() if _REGULAR_FONT_PATH.is_file() else None
-_FONT_FACE = (
-    '@font-face{font-family:"Proxima Nova Black";src:url("data:font/otf;base64,'
-    + _FONT_DATA
-    + '") format("opentype");font-style:normal;font-weight:900;font-display:swap}'
-    if _FONT_DATA else ""
-)
-_REGULAR_FONT_FACE = (
-    '@font-face{font-family:"Proxima Nova";src:url("data:font/otf;base64,'
-    + _REGULAR_FONT_DATA
-    + '") format("opentype");font-style:normal;font-weight:400;font-display:swap}'
-    if _REGULAR_FONT_DATA else ""
-)
 
 PORTRAIT_COLORS.update({"brownout": ("#ffe9a8", "#c79a2b"), "dengue": ("#d6f0d0", "#4f9a45"), "jeepney": ("#ffd0a8", "#e07b39"),
                         "graduation": ("#d9d6ff", "#5b52c9"), "callin": ("#ffc6c6", "#d8222f")})
@@ -57,8 +40,8 @@ def _uri(rel: str, limit: int = 1_500_000):
     return None
 
 
-_bg = _uri("office_bg.png")
-_BG = (f"[data-testid='stAppViewContainer']{{background:url({_bg}) center top/cover fixed !important;"
+_bg = _uri("bg/map2.png") or _uri("office_bg.png")
+_BG = (f"[data-testid='stAppViewContainer']{{background:#5a4c63 url({_bg}) center/cover fixed no-repeat !important;"
        "image-rendering:pixelated}" if _bg else
        "[data-testid='stAppViewContainer']{background:"
        "radial-gradient(ellipse 28% 38% at 50% 42%,rgba(255,214,150,.38),transparent 70%),"
@@ -69,16 +52,15 @@ _KEYCSS = "".join(
     f".st-key-{k} button p{{color:{t} !important}}" for k, (f, e, t) in KEYS.items())
 
 CSS = """<style>
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap');
-""" + _FONT_FACE + _REGULAR_FONT_FACE + """
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&family=Nunito+Sans:wght@400;900&display=swap');
 :root{--navy:#14226b;--navy2:#0b1550;--gold:#ffcf1f;--cream:#fff6dc;--wood:#7a4a22;--ink:#3b2417;--sh:4px 5px 0 #3b2417;
 --red:#d8222f;--green:#2fa84f;--purple:#7b49c9;--muted:#7d6a55}
 html,body,.stMarkdown,button,input,textarea{font-family:'Nunito',sans-serif !important}
 """ + _BG + """
-/* Proxima Nova is reserved for the end-of-day newspaper only. The rest of the app uses Lilita One + Nunito. */
-.paper,.paper *{font-family:'Proxima Nova',sans-serif !important}
+/* Nunito Sans (formerly Muli) is reserved for the end-of-day newspaper only. The rest of the app uses Lilita One + Nunito. */
+.paper,.paper *{font-family:'Nunito Sans',sans-serif !important}
 .paper .paper-city strong,.paper .paper-brand,.paper .head,.paper .subhead{
-  font-family:'Proxima Nova Black','Arial Black',Impact,sans-serif !important;
+  font-family:'Nunito Sans','Arial Black',Impact,sans-serif !important;font-weight:900 !important;
 }
 [data-testid="stHeader"]{background:transparent;pointer-events:none}
 .block-container{max-width:100% !important;padding:.8rem 1.6rem 1rem 4.8rem !important}
@@ -491,7 +473,11 @@ def last_deal(r: dict | None) -> str:
 # ---------------------------------------------------------------------------
 # Main menu
 
-MENU_BG = "<style>[data-testid='stAppViewContainer']{background:#bba9ae !important}</style>"
+_menu_bg = _uri("bg/menu1.png")
+MENU_BG = ("<style>[data-testid='stAppViewContainer']{"
+           + (f"background:#bba9ae url({_menu_bg}) center/cover fixed no-repeat !important;image-rendering:pixelated"
+              if _menu_bg else "background:#bba9ae !important")
+           + "}</style>")
 
 
 def menu_header() -> str:
